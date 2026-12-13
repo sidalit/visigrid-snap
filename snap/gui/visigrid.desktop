@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=VisiGrid
+Comment=A fast, keyboard-driven spreadsheet
+GenericName=Spreadsheet
+Exec=visigrid %F
+Icon=${SNAP}/meta/gui/visigrid.png
+Terminal=false
+Type=Application
+Categories=Office;Spreadsheet;
+Keywords=spreadsheet;csv;tsv;xlsx;xls;parquet;data;table;formula;
+StartupWMClass=visigrid
+MimeType=text/csv;text/tab-separated-values;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel;application/x-visigrid;application/x-visigrid-sheet;application/vnd.apache.parquet;

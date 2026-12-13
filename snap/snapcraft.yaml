@@ -1,0 +1,82 @@
+name: visigrid
+base: core26
+version: '0.58.0'
+title: VisiGrid
+icon: snap/gui/visigrid.png
+summary: Fast, keyboard-driven spreadsheet and data analysis tool
+description: |
+  Work with formulas, CSV files and Excel workbooks in a local-first
+  spreadsheet. Use the vgrid command for data import, analysis and
+  export from the terminal.
+license: AGPL-3.0-or-later
+grade: stable
+confinement: strict
+website: https://visigrid.app/
+source-code:
+  - https://github.com/VisiGrid/VisiGrid
+  - https://github.com/sidalit/visigrid-snap
+issues:
+  - https://github.com/VisiGrid/VisiGrid/issues
+  - https://github.com/sidalit/visigrid-snap/issues
+contact: https://github.com/sidalit/visigrid-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  visigrid:
+    command: bin/visigrid
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - network-bind
+      - removable-media
+  vgrid:
+    command: bin/vgrid
+    extensions: [gnome]
+    environment:
+      PATH: $SNAP/bin:$PATH
+    plugs:
+      - home
+      - network
+      - network-bind
+      - removable-media
+
+parts:
+  visigrid:
+    plugin: rust
+    source: https://github.com/VisiGrid/VisiGrid.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    source-submodules: []
+    rust-channel: stable
+    build-environment:
+      - CARGO_BUILD_JOBS: '2'
+      - OPENSSL_NO_VENDOR: '1'
+    build-packages:
+      - build-essential
+      - git
+      - libgtk-3-dev
+      - libssl-dev
+      - libvulkan-dev
+      - libwayland-dev
+      - libxcb-shape0-dev
+      - libxcb-xfixes0-dev
+      - libxkbcommon-dev
+      - libxkbcommon-x11-dev
+      - pkg-config
+    stage-packages:
+      - libxkbcommon-x11-0
+    override-build: |
+      cargo build --locked --release -p visigrid-gpui --bin visigrid -p visigrid-cli --bin vgrid
+      install -Dm755 target/release/visigrid "$CRAFT_PART_INSTALL/bin/visigrid"
+      install -Dm755 target/release/vgrid "$CRAFT_PART_INSTALL/bin/vgrid"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/visigrid/LICENSE"
+      install -Dm644 "$CRAFT_PROJECT_DIR/snap/local/AGPL-3.0.txt" \
+        "$CRAFT_PART_INSTALL/usr/share/doc/visigrid/AGPL-3.0.txt"
+      install -Dm644 gpui-app/assets/fonts/ibm-plex-sans/license.txt \
+        "$CRAFT_PART_INSTALL/usr/share/doc/visigrid/LICENSE.IBM-Plex"
+      install -Dm644 gpui-app/assets/fonts/visigrid-symbols/LICENSE-OFL.txt \
+        "$CRAFT_PART_INSTALL/usr/share/doc/visigrid/LICENSE.VisiGrid-Symbols"
